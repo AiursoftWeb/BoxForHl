@@ -295,6 +295,7 @@ images=(
     "nextcloud:33.0.10-apache"
     # StatHub
     "aiursoft/shepherd-140fixed"
+    "aiursoft/swarm-watchdog"
     "aiursoft/stathub"
     # Tracer
     "aiursoft/tracer"
