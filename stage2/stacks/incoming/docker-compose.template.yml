@@ -19,7 +19,10 @@ services:
           # Allows internal services to resolve these domains directly to Caddy
           # without needing to go through Cloudflare or modify /etc/hosts
           ---DOMAINS---
+      clickhouse_net: {}
       frp_net:
+    environment:
+      - CLICKHOUSE_PASSWORD={{CLICKHOUSE_PASSWORD}}
     volumes:
       - sites-data:/data
     stop_grace_period: 60s
@@ -37,6 +40,8 @@ services:
 
   pysyncer:
     image: localhost:8080/box_starting/local_pysyncer
+    environment:
+      - CLICKHOUSE_PASSWORD={{CLICKHOUSE_PASSWORD}}
     networks:
       - clickhouse_net
     volumes:

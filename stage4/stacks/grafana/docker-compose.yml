@@ -80,6 +80,7 @@ services:
       - GF_INSTALL_PLUGINS=grafana-clickhouse-datasource
     networks:
       - proxy_app
+      - clickhouse_net
       - internal
     stop_grace_period: 60s
     deploy:
@@ -95,6 +96,8 @@ services:
 
 networks:
   proxy_app:
+    external: true
+  clickhouse_net:
     external: true
   internal:
     driver: overlay
