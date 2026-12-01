@@ -32,7 +32,7 @@ services:
       - AppSettings__ExportPath=/export
       - AppSettings__Agent__Endpoint=http://agent:8000/ask
       - Logging__Clickhouse__Enabled=true
-      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password=123456;Database=AspNetCoreLogs
+      - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=EmployeeCenterLogs
     networks:
       - proxy_app

@@ -376,7 +376,7 @@ environment:
   - AppSettings__OIDC__ClientId={{APP_CLIENT_ID}}
   - AppSettings__OIDC__ClientSecret={{APP_CLIENT_SECRET}}
   - Logging__Clickhouse__Enabled=true
-  - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password=123456;Database=AspNetCoreLogs
+  - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
   - Logging__Clickhouse__TableName=<AppName>Logs
 ```
 
