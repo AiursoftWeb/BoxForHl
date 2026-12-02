@@ -31,7 +31,6 @@ services:
   server:
     image: hub.hlwuxi.com/louislam/uptime-kuma:latest
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - uptime-kuma:/app/data
     environment:
       - NODE_ENV=production
