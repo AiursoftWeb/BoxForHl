@@ -258,8 +258,8 @@ images=(
     "containrrr/shepherd"
 
     # ── Stage 3: Auth & Registry ──
-    "ghcr.io/goauthentik/server:2026.5.8"
-    "ghcr.io/goauthentik/proxy:2026.5.8"
+    "ghcr.io/goauthentik/server:2026.8.7"
+    "ghcr.io/goauthentik/proxy:2026.8.7"
 
     # ── Stage 4: Applications ──
     # AI / LLM
