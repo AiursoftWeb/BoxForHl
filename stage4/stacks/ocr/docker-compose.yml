@@ -24,7 +24,7 @@ services:
       timeout: 10s
       retries: 3
       start_period: 3600s
-    stop_grace_period: 20s
+    stop_grace_period: 60s
     deploy:
       labels:
         shepherd.autoupdate: "true"

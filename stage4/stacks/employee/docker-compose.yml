@@ -10,6 +10,8 @@ services:
       - employeecenter-files:/data/files
       - employeecenter-context:/export
     environment:
+      - ASPNETCORE_SHUTDOWNTIMEOUTSECONDS=50
+      - DOTNET_SHUTDOWNTIMEOUTSECONDS=50
       - ConnectionStrings__DefaultConnection=Server=db;Database=mth;Uid=mth;Pwd=<mth_password>;
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
@@ -87,7 +89,7 @@ services:
       - ASR_WHISPERX_SINGLE_MODEL=true
     networks:
       - internal
-    stop_grace_period: 20s
+    stop_grace_period: 60s
     deploy:
       labels:
         shepherd.autoupdate: "true"
