@@ -15,22 +15,25 @@ PIP_PACKAGES=(
     pymupdf
 )
 
-# ── Install uv and Python 3.12 (paddlepaddle requires Python <= 3.13) ──
-if ! command -v uv &>/dev/null; then
-    echo "Installing uv..."
-    pip install uv
-fi
+export UV_PYTHON_INSTALL_DIR="/root/.cache/uv-python"
+export UV_CACHE_DIR="/root/.cache/uv"
 export PATH="/root/.local/bin:${PATH}"
 
-if ! uv python find 3.12 &>/dev/null; then
-    echo "Installing Python 3.12..."
-    uv python install 3.12
-fi
+# Fast path: reuse persistent venv and cached Python runtime without network access.
+if ! "$VENV_DIR/bin/python" -c "import paddleocr, fastapi, uvicorn" &>/dev/null; then
+    # ── Install uv and Python 3.12 (paddlepaddle requires Python <= 3.13) ──
+    if ! command -v uv &>/dev/null; then
+        echo "Installing uv..."
+        pip install --retries 5 --timeout 60 uv
+    fi
 
-# ── Install pip packages into persistent venv ──
-if [ ! -f "$VENV_DIR/bin/python" ]; then
-    echo "Creating virtual environment with Python 3.12..."
-    uv venv --python 3.12 "$VENV_DIR"
+    if ! uv python find 3.12 &>/dev/null; then
+        echo "Installing Python 3.12 into ${UV_PYTHON_INSTALL_DIR}..."
+        uv python install 3.12
+    fi
+
+    echo "Creating or repairing virtual environment with Python 3.12..."
+    uv venv --python 3.12 --allow-existing "$VENV_DIR"
 
     echo "Installing packages..."
     uv pip install --python "$VENV_DIR/bin/python" "${PIP_PACKAGES[@]}"
@@ -47,7 +50,7 @@ print('Model warmup done.')
 "
     echo "PaddleOCR setup complete."
 else
-    echo "Virtual environment already exists, skipping install."
+    echo "Persistent virtual environment is healthy, skipping install."
 fi
 
 export PATH="$VENV_DIR/bin:${PATH}"
