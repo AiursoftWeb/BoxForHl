@@ -50,7 +50,7 @@ The target is customer-owned. Deployment requires authorization for this custome
 
 *   **Stage 0:** Local Registry for bootstrapping.
 *   **Stage 1:** Image Mirroring for essential services.
-*   **Stage 2:** Network infrastructure (Caddy, FRP, PySyncer).
+*   **Stage 2:** Network infrastructure (Caddy, FRP).
 *   **Stage 3:** Advanced registries and Identity management (Zot, Puller, Authentik).
 *   **Stage 4:** Business applications (EmployeeCenter, Kanban, StatHub, Tracer, etc.).
 
@@ -483,7 +483,7 @@ The repository is organized into five sequential stages. Each stage is deployed 
 ├── stage1/                 # Image mirroring: pull public images into local registry
 │   └── mirror.sh
 ├── stage2/                 # Network infrastructure
-│   ├── images/             #   Custom Dockerfiles (ubuntu, caddy, frp, pysyncer)
+│   ├── images/             #   Custom Dockerfiles (ubuntu, caddy, frp)
 │   └── stacks/             #   Stack definitions (incoming proxy)
 ├── stage3/                 # Advanced registries & Identity
 │   ├── images/             #   Custom Dockerfiles (zot, puller)
