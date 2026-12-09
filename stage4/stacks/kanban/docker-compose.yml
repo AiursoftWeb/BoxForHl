@@ -17,8 +17,9 @@ services:
       - AppSettings__OIDC__ClientId={{KANBAN_CLIENT_ID}}
       - AppSettings__OIDC__ClientSecret={{KANBAN_CLIENT_SECRET}}
       - AppSettings__MarkItDown__Endpoint=http://markitdown:8000/api/convert
-      - AppSettings__Anthropic__CompletionApiUrl=https://ollama.hlwuxi.com/v1/messages/
-      - AppSettings__Anthropic__Model=aiursoft-instruct:latest
+      - GlobalSettings__AnthropicChatEndpoint=https://ollama.hlwuxi.com/v1/messages
+      - GlobalSettings__AnthropicModel=aiursoft-instruct:latest
+      - GlobalSettings__AnthropicBackgroundModel=aiursoft-background-jobs:latest
       - Logging__Clickhouse__Enabled=true
       - Logging__Clickhouse__ConnectionString=Host=clickhouse;User=default;Password={{CLICKHOUSE_PASSWORD}};Database=AspNetCoreLogs
       - Logging__Clickhouse__TableName=KanbanLogs
