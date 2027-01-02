@@ -29,6 +29,9 @@ RUN chmod +x /app/entry.sh /app/start.sh /app/ensure_regctl.sh && \
         echo "PIP_BREAK_SYSTEM_PACKAGES=1"; \
         echo "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"; \
     } >> /etc/environment && \
-    (crontab -l 2>/dev/null || true; echo "20 */8 * * * . /etc/environment; /app/start.sh > /proc/1/fd/1 2>/proc/1/fd/2") | crontab -
+    { \
+        echo "50 4 * * * . /etc/environment; /app/start.sh > /proc/1/fd/1 2>/proc/1/fd/2"; \
+        echo "35 22 * * * . /etc/environment; /app/start.sh > /proc/1/fd/1 2>/proc/1/fd/2"; \
+    } | crontab -
 
 ENTRYPOINT ["tini", "--", "sh", "-c", "printenv | grep -v ' ' >> /etc/environment && /app/ensure_regctl.sh && cron -f -L 15"]
