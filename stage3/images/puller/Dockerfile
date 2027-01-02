@@ -24,14 +24,9 @@ RUN chmod +x /app/entry.sh /app/start.sh /app/ensure_regctl.sh && \
     # fix cron silently drops every scheduled job.
     sed -i '/pam_loginuid/s/required/optional/' /etc/pam.d/cron || true && \
     { \
-        echo "LANG=C.UTF-8"; \
-        echo "LC_ALL=C.UTF-8"; \
-        echo "PIP_BREAK_SYSTEM_PACKAGES=1"; \
-        echo "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"; \
-    } >> /etc/environment && \
-    { \
-        echo "50 4 * * * . /etc/environment; /app/start.sh > /proc/1/fd/1 2>/proc/1/fd/2"; \
-        echo "35 22 * * * . /etc/environment; /app/start.sh > /proc/1/fd/1 2>/proc/1/fd/2"; \
+        echo "SHELL=/bin/bash"; \
+        echo "50 4 * * * . /run/puller.env; /app/start.sh > /proc/1/fd/1 2>/proc/1/fd/2"; \
+        echo "35 22 * * * . /run/puller.env; /app/start.sh > /proc/1/fd/1 2>/proc/1/fd/2"; \
     } | crontab -
 
-ENTRYPOINT ["tini", "--", "sh", "-c", "printenv | grep -v ' ' >> /etc/environment && /app/ensure_regctl.sh && cron -f -L 15"]
+ENTRYPOINT ["tini", "--", "bash", "-c", "umask 077; declare -px > /run/puller.env && /app/ensure_regctl.sh && exec cron -f -L 15"]

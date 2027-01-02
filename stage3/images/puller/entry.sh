@@ -105,7 +105,7 @@ must_login_local_registry() {
         exit 1
     fi
 
-    "$REGCTL_BIN" registry login "${MIRROR_TARGET}" -u "$DOCKERHUB_USERNAME" -p "$DOCKERHUB_PASSWORD" > /dev/null 2>&1
+    printf '%s\n' "$DOCKERHUB_PASSWORD" | "$REGCTL_BIN" registry login "${MIRROR_TARGET}" -u "$DOCKERHUB_USERNAME" --pass-stdin > /dev/null 2>&1
     # Buffer large blobs in 1 MiB chunks so source stalls occur between uploads,
     # rather than inside a request subject to Caddy's body read-idle timeout.
     "$REGCTL_BIN" registry set "${MIRROR_TARGET}" --blob-max 1048576 --blob-chunk 1048576 --req-concurrent "$TARGET_REQ_CONCURRENT" --skip-check
@@ -127,10 +127,10 @@ try_docker_login() {
 
     log_detail "Username: ${DOCKER_USERNAME}"
     if [[ -n "$FROM_REGISTRY" ]]; then
-        "$REGCTL_BIN" registry login "${FROM_REGISTRY}" -u "$DOCKER_USERNAME" -p "$DOCKER_PASSWORD" > /dev/null 2>&1
+        printf '%s\n' "$DOCKER_PASSWORD" | "$REGCTL_BIN" registry login "${FROM_REGISTRY}" -u "$DOCKER_USERNAME" --pass-stdin > /dev/null 2>&1
         log_success "Successfully authenticated to ${FROM_REGISTRY}"
     else
-        "$REGCTL_BIN" registry login "docker.io" -u "$DOCKER_USERNAME" -p "$DOCKER_PASSWORD" > /dev/null 2>&1
+        printf '%s\n' "$DOCKER_PASSWORD" | "$REGCTL_BIN" registry login "docker.io" -u "$DOCKER_USERNAME" --pass-stdin > /dev/null 2>&1
         log_success "Successfully authenticated to Docker Hub"
     fi
 }
