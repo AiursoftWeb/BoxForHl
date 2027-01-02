@@ -10,6 +10,7 @@ services:
       - DOCKER_PASSWORD={{PUBLIC_DOCKER_HUB_PASSWORD}}
       - DOCKERHUB_USERNAME={{DOCKERHUB_USERNAME}}
       - DOCKERHUB_PASSWORD={{DOCKERHUB_PASSWORD}}
+      - SKIP_IF_SYNCED_HOURS=0
       - HTTP_PROXY=http://xray:10809
       - HTTPS_PROXY=http://xray:10809
       - NO_PROXY=hub.hlwuxi.com,10.0.0.0/8,localhost,127.0.0.1
